@@ -16,7 +16,7 @@ Price changes, sorted by how much they moved (red: competitor got more expensive
 
 ![Price changes sheet](docs/price_changes.png)
 
-*Screenshots are from the test shop in `tests/`, so product names are placeholders.*
+*Products and current prices are real data from a full run on books.toscrape.com (1,000 books, 50 categories, 0 failed pages). Because the sandbox never changes its prices, the "last week" side of the comparison was generated with `scripts/simulate_last_week.py`.*
 
 The workbook has these sheets: **Summary**, **Price changes**, **New products**, **Removed products**, **Stock changes**, **By category**, **All products**, and **Failed pages** if any page could not be loaded. Every row links back to the product page.
 

@@ -15,10 +15,10 @@ def _rec(upc, price, stock="In stock (5 available)", title=None):
     }
 
 
-def test_first_run_everything_is_new():
+def test_first_run_is_a_baseline_with_no_changes():
     cur = to_dataframe([_rec("a", 10)])
     ch = compare(None, cur)
-    assert len(ch.new) == 1 and ch.price_up.empty and ch.removed.empty
+    assert ch.total == 0 and ch.new.empty
 
 
 def test_detects_every_kind_of_change():

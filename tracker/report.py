@@ -172,7 +172,7 @@ def write_report(
                     value_cell.font = Font(bold=True)
 
         _write(writer, "Price changes", price_changes, "No price changes since the last run.")
-        _write(writer, "New products", changes.new if previous_label else pd.DataFrame(), "No new products since the last run.")
+        _write(writer, "New products", changes.new, "No new products since the last run.")
         _write(writer, "Removed products", changes.removed, "No products disappeared since the last run.")
         _write(writer, "Stock changes", stock_changes, "No stock changes since the last run.")
         _write(writer, "By category", by_category, "No data.")

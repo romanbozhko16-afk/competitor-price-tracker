@@ -48,13 +48,17 @@ def _price_moves(merged: pd.DataFrame) -> pd.DataFrame:
 
 
 def compare(previous: pd.DataFrame | None, current: pd.DataFrame) -> Changes:
-    """Return what changed between two snapshots. No previous snapshot -> everything is new."""
+    """Return what changed between two snapshots.
+
+    No previous snapshot means this is the baseline run: nothing to compare yet,
+    so every change list is empty (not "1,000 new products").
+    """
     empty = current.iloc[0:0]
     if previous is None or previous.empty:
         return Changes(
             price_up=pd.DataFrame(),
             price_down=pd.DataFrame(),
-            new=current.copy(),
+            new=empty.copy(),
             removed=empty.copy(),
             out_of_stock=empty.copy(),
             back_in_stock=empty.copy(),
