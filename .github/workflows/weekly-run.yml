@@ -1,0 +1,43 @@
+name: weekly price check
+
+# Every Monday at 13:00 UTC, plus a "Run workflow" button in the Actions tab.
+on:
+  schedule:
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+
+      - name: Scrape and build the report
+        run: python -m tracker
+
+      - name: Keep the newest report as reports/latest.xlsx
+        run: cp "$(ls reports/price_report_*.xlsx | tail -1)" reports/latest.xlsx
+
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: price-report
+          path: reports/latest.xlsx
+
+      - name: Commit snapshot and report
+        run: |
+          git config user.name  "price-tracker-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/snapshots reports/latest.xlsx
+          git commit -m "Weekly price check $(date -u +%Y-%m-%d)" || echo "Nothing to commit"
+          git push

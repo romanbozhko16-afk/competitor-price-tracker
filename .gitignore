@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.csv.real
+.DS_Store
+reports/price_report_*.xlsx
